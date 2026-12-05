@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КудаИдем — куда пойти в вашем городе</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== Шапка ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__flame">🔥</span> КудаИдем
+      </a>
+      <nav class="nav">
+        <a href="#" class="nav__link nav__link--active">Главная</a>
+        <a href="#catalog" class="nav__link">Мероприятия</a>
+        <a href="#about" class="nav__link">О проекте</a>
+      </nav>
+      <button id="a11yBtn" class="btn btn--outline">👁 Для слабовидящих</button>
+      <button id="themeBtn" class="theme-toggle" aria-label="Переключить тему">☀️</button>
+    </div>
+  </header>
+
+  <!-- ===== Первый экран ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__badge">🔥 АФИША МЕРОПРИЯТИЙ</div>
+      <h1 class="hero__title">КудаИдем?</h1>
+      <p class="hero__welcome">Добро пожаловать</p>
+      <p class="hero__subtitle">
+        Здесь вы можете ознакомиться с афишей спектаклей, мастер-классов,
+        концертов и прочих мероприятий.
+      </p>
+      <div class="hero__actions">
+        <a href="#catalog" class="btn btn--accent">Смотреть мероприятия</a>
+        <a href="#about" class="btn btn--ghost">О проекте</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Каталог ===== -->
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <div class="catalog__eyebrow">АФИША</div>
+      <h2 class="catalog__title">Мероприятия рядом</h2>
+      <p class="catalog__hint">
+        Выберите город и вкладку — покажем ближайшие события. Афиша
+        обновляется автоматически каждые 5 минут.
+      </p>
+
+      <!-- Поиск -->
+      <div class="search-bar">
+        <span class="search-bar__icon">🔍</span>
+        <input id="searchInput" type="text"
+               placeholder="Поиск по событиям: джаз, Чехов, выставка…">
+        <button id="searchBtn" class="search-bar__btn">Найти</button>
+      </div>
+
+      <!-- Города -->
+      <div class="chips chips--cities" id="cityChips"></div>
+
+      <!-- Статус и обновление -->
+      <div class="catalog__head">
+        <span class="catalog__status" id="statusLabel">Загружаем мероприятия…</span>
+        <div class="catalog__tools">
+          <button id="refreshBtn" class="refresh-btn">↻ Обновить</button>
+        </div>
+      </div>
+
+      <!-- Вкладки -->
+      <div class="tabs" id="tabs"></div>
+
+      <!-- Карточки -->
+      <div class="cards" id="cards"></div>
+      <p class="empty" id="empty" hidden>
+        Ничего не нашлось. Попробуйте другую вкладку или измените запрос.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== ИИ-ассистент ===== -->
+  <section class="assistant" id="assistant">
+    <div class="assistant__eyebrow">ИИ-АССИСТЕНТ</div>
+    <h2 class="assistant__title">Не знаете, что выбрать?</h2>
+    <p class="assistant__subtitle">
+      Просто расскажите, что любите и какое настроение. Игнат поговорит
+      с вами и подберёт мероприятия под ваш вкус.
+    </p>
+    <div class="chat">
+      <div class="chat__log" id="chatLog"></div>
+      <form class="chat__form" id="chatForm">
+        <input id="chatInput" class="chat__input" type="text" autocomplete="off"
+               placeholder="Например: люблю музыку, хочу вечером что-то лёгкое">
+        <button type="submit" class="chat__send">Отправить</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== О проекте ===== -->
+  <section class="about" id="about">
+    <h2>О проекте</h2>
+    <p>
+      «КудаИдем» — афиша мероприятий одиннадцати городов России. Мы показываем
+      события из открытого API KudaGo и добавляем проверенную информацию
+      о главных площадках: театрах и филармониях с официальными сайтами.
+      Проект поддерживает светлую и тёмную темы, а также режим для слабовидящих.
+    </p>
+  </section>
+
+  <!-- ===== Футер ===== -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 КудаИдем · Афиша мероприятий вашего города
+    </div>
+  </footer>
+
+  <!-- ===== Модальное окно ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__card">
+      <button class="modal__close" data-close>×</button>
+      <h3 id="modalTitle"></h3>
+      <p class="modal__meta" id="modalMeta"></p>
+      <p id="modalDesc"></p>
+      <div class="modal__actions">
+        <a id="modalLink" class="card-btn card-btn--accent" target="_blank" rel="noopener">
+          Перейти к мероприятию ↗
+        </a>
+        <a id="modalMap" class="card-btn card-btn--ghost" target="_blank" rel="noopener">
+          Показать на карте
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Скрипт подключается последним — когда вся страница уже построена -->
+  <script src="script.js"></script>
+</body>
+</html>
