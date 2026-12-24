@@ -1,9 +1,6 @@
 // ===== КудаИдем — script.js =====
 
 // ===== Театры по городам: официальные сайты площадок =====
-// Афиши — официальные сайты театров; прошедшие сеансы движок отсеет
-// автоматически (см. expandedPool). Ссылки ведут на страницу афиши
-// театра — с неё открывается билетная система.
 // recurring: true — репертуарная площадка, даты перекатываются на неделю вперёд.
 const CORE_EVENTS = [
   {
@@ -140,6 +137,116 @@ const CORE_EVENTS = [
     venue: 'Арбат, дом 26',
     desc: 'Легендарная «Принцесса Турандот» и премьеры на основной и малой сценах. Билеты — на официальном сайте.',
     url: 'https://vakhtangov.ru',
+    permanent: true,
+  },
+];
+
+// ===== Театры Санкт-Петербурга: официальные сайты площадок =====
+const CORE_SPB_EVENTS = [
+  {
+    id: 'alexandrinsky',
+    title: 'Александринский театр',
+    cats: ['theatre'],
+    catLabel: 'Театр',
+    city: 'Санкт-Петербург',
+    recurring: true,
+    dates: [
+      '24 дек, 19:00 · Вишнёвый сад (Основная сцена)',
+      '25 дек, 19:00 · Женитьба (Основная сцена)',
+      '26 дек, 18:00 · Стакан воды (Основная сцена)',
+      '27 дек, 19:00 · Гроза (Основная сцена)',
+      '28 дек, 18:00 · Вишнёвый сад (Основная сцена)',
+      '29 дек, 19:00 · Женитьба (Основная сцена)',
+    ],
+    links: Array(6).fill('https://alexandrinsky.ru/afisha/'),
+    when: '',
+    venue: 'Площадь Островского, дом 6',
+    desc: 'Старейший национальный театр России. Билеты — на официальном сайте.',
+    url: 'https://alexandrinsky.ru',
+    permanent: true,
+  },
+  {
+    id: 'mariinsky',
+    title: 'Мариинский театр',
+    cats: ['theatre'],
+    catLabel: 'Театр',
+    city: 'Санкт-Петербург',
+    recurring: true,
+    dates: [
+      '24 дек, 19:00 · Балет «Щелкунчик» (Историческая сцена)',
+      '25 дек, 19:00 · Опера «Пиковая дама» (Историческая сцена)',
+      '26 дек, 18:00 · Балет «Лебединое озеро» (Историческая сцена)',
+      '27 дек, 19:00 · Опера «Евгений Онегин» (Новая сцена)',
+      '28 дек, 17:00 · Балет «Спящая красавица» (Историческая сцена)',
+      '29 дек, 19:00 · Балет «Щелкунчик» (Новая сцена)',
+    ],
+    links: Array(6).fill('https://www.mariinsky.ru/playbill/'),
+    when: '',
+    venue: 'Театральная площадь, дом 1',
+    desc: 'Главная оперная и балетная сцена Петербурга. Билеты — на официальном сайте.',
+    url: 'https://www.mariinsky.ru',
+    permanent: true,
+  },
+  {
+    id: 'bdt-tovstonogov',
+    title: 'БДТ имени Г. А. Товстоногова',
+    cats: ['theatre'],
+    catLabel: 'Театр',
+    city: 'Санкт-Петербург',
+    recurring: true,
+    dates: [
+      '24 дек, 19:00 · Три сестры (Основная сцена)',
+      '25 дек, 19:00 · Вишнёвый сад (Основная сцена)',
+      '26 дек, 18:00 · На всякого мудреца довольно простоты (Основная сцена)',
+      '27 дек, 19:00 · Господа Головлёвы (Основная сцена)',
+      '28 дек, 18:00 · Три сестры (Основная сцена)',
+      '29 дек, 19:00 · Вишнёвый сад (Основная сцена)',
+    ],
+    links: Array(6).fill('https://bdt.spb.ru/repertuar/'),
+    when: '',
+    venue: 'Набережная реки Фонтанки, дом 65',
+    desc: 'Легендарный театр на Фонтанке. Билеты — на официальном сайте.',
+    url: 'https://bdt.spb.ru',
+    permanent: true,
+  },
+  {
+    id: 'mdt-theatre-europe',
+    title: 'Малый драматический театр — Театр Европы',
+    cats: ['theatre'],
+    catLabel: 'Театр',
+    city: 'Санкт-Петербург',
+    recurring: true,
+    dates: [
+      '24 дек, 19:00 · Братья Карамазовы (Малая сцена)',
+      '25 дек, 19:00 · Вишнёвый сад (Малая сцена)',
+      '27 дек, 18:00 · Дядя Ваня (Малая сцена)',
+      '29 дек, 19:00 · Братья Карамазовы (Малая сцена)',
+    ],
+    links: Array(4).fill('https://mdt-theatre.ru/repertuar/'),
+    when: '',
+    venue: 'Набережная реки Фонтанки, дом 32А',
+    desc: 'Театр Льва Додина. Билеты — на официальном сайте.',
+    url: 'https://mdt-theatre.ru',
+    permanent: true,
+  },
+  {
+    id: 'tyuz-spb',
+    title: 'ТЮЗ имени А. А. Брянцева',
+    cats: ['theatre'],
+    catLabel: 'Театр',
+    city: 'Санкт-Петербург',
+    recurring: true,
+    dates: [
+      '24 дек, 18:00 · Рыжий, честный влюблённый (Большая сцена)',
+      '25 дек, 17:00 · Винни-Пух (Большая сцена)',
+      '27 дек, 16:00 · Рыжий, честный влюблённый (Большая сцена)',
+      '29 дек, 17:00 · Винни-Пух (Большая сцена)',
+    ],
+    links: Array(4).fill('https://tyuz.spb.ru/repertuar/'),
+    when: '',
+    venue: 'Пионерская площадь, дом 1',
+    desc: 'Первый в мире профессиональный детский театр. Билеты — на официальном сайте.',
+    url: 'https://tyuz.spb.ru',
     permanent: true,
   },
 ];
@@ -532,6 +639,81 @@ const CORE_SPORTS = [
   },
 ];
 
+// ===== Мастер-классы в Москве: реальные площадки =====
+// Даты не выдумываем: карточка-афиша с расписанием на официальном сайте.
+const CORE_MASTERCLASSES_MOSCOW = [
+  {
+    id: 'ges2-workshops',
+    title: 'Мастер-классы в ГЭС-2',
+    cats: ['master-class'], catLabel: 'Мастер-класс', city: 'Москва',
+    recurring: false, dates: [],
+    venue: 'Болотная набережная, 15',
+    desc: 'Дом культуры ГЭС-2 регулярно проводит занятия по гончарному делу, рисованию и другим ремёслам. Расписание — на официальном сайте.',
+    url: 'https://ges-2.org',
+    permanent: true,
+  },
+  {
+    id: 'experimentanium',
+    title: 'Научные мастер-классы в «Экспериментаниуме»',
+    cats: ['master-class'], catLabel: 'Мастер-класс', city: 'Москва',
+    recurring: false, dates: [],
+    venue: 'Ленинградский проспект, 80, корп. 11',
+    desc: 'Интерактивный музей науки: опыты и занятия для детей и взрослых. Расписание — на официальном сайте.',
+    url: 'https://experimentanium.ru',
+    permanent: true,
+  },
+  {
+    id: 'rusimp-workshops',
+    title: 'Мастер-классы в Музее русского импрессионизма',
+    cats: ['master-class'], catLabel: 'Мастер-класс', city: 'Москва',
+    recurring: false, dates: [],
+    venue: 'Ленинградский проспект, 15, стр. 11',
+    desc: 'Занятия по живописи и рисованию при музее. Расписание — на официальном сайте.',
+    url: 'https://rusimp.ru',
+    permanent: true,
+  },
+  {
+    id: 'planetarium-labs',
+    title: 'Занятия в Московском планетарии',
+    cats: ['master-class'], catLabel: 'Мастер-класс', city: 'Москва',
+    recurring: false, dates: [],
+    venue: 'Садовая-Кудринская улица, 5',
+    desc: 'Лунарий и «Лаборатория интересных опытов»: интерактивные занятия для детей. Расписание — на официальном сайте.',
+    url: 'https://www.planetarium.ru',
+    permanent: true,
+  },
+  {
+    id: 'darwin-workshops',
+    title: 'Мастер-классы в Дарвиновском музее',
+    cats: ['master-class'], catLabel: 'Мастер-класс', city: 'Москва',
+    recurring: false, dates: [],
+    venue: 'улица Вавилова, 57',
+    desc: 'Занятия по биологии и творчеству для детей и семей. Расписание — на официальном сайте.',
+    url: 'https://www.darwinmuseum.ru',
+    permanent: true,
+  },
+  {
+    id: 'kidzania',
+    title: 'Город профессий KidZania',
+    cats: ['master-class'], catLabel: 'Мастер-класс', city: 'Москва',
+    recurring: false, dates: [],
+    venue: 'ТЦ «Авиапарк», Ходынский бульвар, 4',
+    desc: 'Дети пробуют профессии в игровой форме — это тоже своего рода мастер-классы. Подробности — на официальном сайте.',
+    url: 'https://kidzania.ru',
+    permanent: true,
+  },
+  {
+    id: 'zaradye-workshops',
+    title: 'Занятия в парке «Зарядье»',
+    cats: ['master-class'], catLabel: 'Мастер-класс', city: 'Москва',
+    recurring: false, dates: [],
+    venue: 'улица Варварка, 6',
+    desc: 'Медиацентр и павильоны парка проводят занятия и лекции. Расписание — на официальном сайте.',
+    url: 'https://www.zaryadyepark.ru',
+    permanent: true,
+  },
+];
+
 // ===== Демо-набор: показывается только если API недоступен =====
 function dayAtOffset(days, hour, minute) {
   const d = new Date();
@@ -566,97 +748,6 @@ const CAT_EMOJI = {
   cinema: '🎬', lecture: '🎓', 'master-class': '🎨', party: '🎉',
   festival: '🎪', educational: '📚', children: '🧒',
 };
-
-// Запасной фон карточки: показывается, если фото не нашлось
-const CARD_FALLBACK_BG = 'linear-gradient(160deg, #4a2c18 0%, #261a12 45%, #14100c 100%)';
-// ===== Фон карточек: поиск по Википедии (не требует точных названий статей) =====
-const WIKI_API = 'https://ru.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=1&prop=pageimages&piprop=original|thumbnail&pithumbsize=640&format=json&origin=*&gsrsearch=';
-const WIKI_QUERIES = {
-  'mxat': 'МХТ имени Чехова театр',
-  'teatr-natsiy': 'Театр Наций Москва',
-  'sovremennik': 'Современник театр Москва',
-  'vakhtangov': 'Театр Вахтангова',
-  'msk-conservatory': 'Московская консерватория',
-  'spb-philharmonic': 'Санкт-Петербургская филармония',
-  'nsk-philharmonic': 'Новосибирская филармония',
-  'ekb-philharmonic': 'Свердловская филармония',
-  'nnv-philharmonic': 'Нижегородская филармония',
-  'kzn-philharmonic': 'Большой концертный зал Казани',
-  'smr-philharmonic': 'Самарская филармония',
-  'krsk-philharmonic': 'Красноярская филармония',
-  'sochi-philharmonic': 'Зимний театр Сочи',
-  'krasnodar-philharmonic': 'Краснодарская филармония',
-  'ufa-philharmonic': 'Башкирская филармония',
-  'cska-arena': 'CSKA Arena',
-  'spartak-stadium': 'Лужники стадион',
-  'ska-hockey': 'СКА Арена',
-  'zenit-fc': 'Газпром Арена',
-  'sibir-hockey': 'Сибирь Арена',
-  'ak-bars': 'Татнефть Арена',
-  'fckrasnodar': 'Стадион Краснодар',
-  'aria-40-let': 'Ария группа рок',
-  'piknik-vtb': 'Пикник группа рок',
-  'alisa-35': 'Алиса группа рок',
-  'haski-mts': 'MTS Live Hall',
-  'aria-metal-elka': 'Татнефть Арена',
-  'torpedo-nn': 'Торпедо Нижний Новгород хоккей',
-  'salavat-yulaev': 'Салават Юлаев хоккейный клуб',
-  'sochi-hockey': 'ХК Сочи',
-  'avtomobilist': 'Автомобилист Екатеринбург хоккей',
-};
-const wikiThumbCache = {};
-
-async function wikiThumb(query) {
-  if (!(query in wikiThumbCache)) {
-    wikiThumbCache[query] = fetch(WIKI_API + encodeURIComponent(query))
-      .then(r => {
-        console.log('[КудаИдем] Wikipedia ответила:', r.status, '—', query);
-        return r.json();
-      })
-      .then(d => {
-        const pages = Object.values((d.query && d.query.pages) || {});
-        const page = pages[0];
-        return {
-          original: (page && page.original && page.original.source) || '',
-          thumb: (page && page.thumbnail && page.thumbnail.source) || '',
-        };
-      })
-      .catch(e => {
-        console.warn('[КудаИдем] запрос к Wikipedia не прошёл:', query, e && e.message);
-        return { original: '', thumb: '' };
-      });
-  }
-  return wikiThumbCache[query];
-}
-
-let photoStats = { ok: 0, fail: 0, none: 0 };
-
-function setCardPhoto(card, url) {
-  const probe = new Image();
-  probe.onload = () => {
-    card.style.backgroundImage = `url('${url}'), ${CARD_FALLBACK_BG}`;
-    card.classList.remove('card--empty');
-    photoStats.ok++;
-  };
-  probe.onerror = () => photoStats.fail++;
-  probe.src = url;
-}
-
-async function applyWikiThumbs() {
-  photoStats = { ok: 0, fail: 0, none: 0 };
-  for (const card of cardsEl.querySelectorAll('.card')) {
-    // id сессий вида mxat-3: для Википедии берём базовый id до дефиса
-    const baseId = (card.dataset.id || '').replace(/-\d+$/, '');
-    const q = WIKI_QUERIES[baseId];
-    if (!q) continue;
-    const info = await wikiThumb(q);
-    if (info.original) setCardPhoto(card, info.original);
-    else if (info.thumb) setCardPhoto(card, info.thumb);
-    else photoStats.none++;
-  }
-  console.log(`[КудаИдем] фоны: загружено ${photoStats.ok}, ошибок ${photoStats.fail}, без фото ${photoStats.none}`);
-}
-
 // ===== Элементы страницы =====
 const cardsEl = document.getElementById('cards');
 const emptyEl = document.getElementById('empty');
@@ -671,7 +762,6 @@ const searchEl = document.getElementById('searchInput');
 const searchBtn = document.getElementById('searchBtn');
 const refreshBtn = document.getElementById('refreshBtn');
 const statusEl = document.getElementById('statusLabel');
-const themeBtn = document.getElementById('themeBtn');
 const modal = document.getElementById('modal');
 
 // Город: сохранённый, иначе по часовому поясу, иначе Москва
@@ -733,7 +823,7 @@ async function loadEvents() {
         start: (e.dates && e.dates[0] && e.dates[0].start_date) || Math.floor(Date.now() / 1000),
         cats: ['event'],
         catLabel: 'Мероприятие',
-        image: e.images && e.images[0] && e.images[0].image,
+        image: e.images && e.images.length ? e.images[0].image : '',
       }));
       statusEl.textContent = 'Обновлено с KudaGo · ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
     } catch (err1) {
@@ -749,7 +839,6 @@ async function loadEvents() {
           start: Math.floor(new Date(e.starts_at).getTime() / 1000),
           cats: ['event'],
           catLabel: 'Мероприятие',
-          image: (e.poster_image && e.poster_image.default) || '',
         }));
         statusEl.textContent = 'Обновлено с TimePad · ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
       } catch (err2) {
@@ -763,29 +852,151 @@ async function loadEvents() {
     refreshBtn.classList.remove('is-loading');
     resetShown();
     render();
+    if (query) runWebSearch(query); // после обновления афиши поиск в интернете тоже освежается
   }
 }
 
-// ===== База данных мероприятий (data/events.json, обновляет робот) =====
-let dbEvents = [];
-async function loadDatabase() {
+// ===== Поиск в интернете: KudaGo по тексту запроса =====
+let webResults = [];
+let webSearchToken = 0;
+
+function mapKudaEvent(e) {
+  return {
+    id: 'kdg-' + e.id,
+    title: e.title,
+    desc: (e.description || '').replace(/<[^>]*>/g, '').slice(0, 160) || 'Смотрите подробности на сайте.',
+    city: activeCity,
+    web: true,
+    venue: (e.place && e.place.title) || 'Место уточняйте',
+    url: e.site_url || '',
+    start: (e.dates && e.dates[0] && e.dates[0].start_date) || Math.floor(Date.now() / 1000),
+    cats: (e.categories && e.categories.length) ? [e.categories[0]] : ['event'],
+    catLabel: 'Мероприятие',
+    image: e.images && e.images.length ? e.images[0].image : '',
+  };
+}
+
+async function runWebSearch(q) {
+  const token = ++webSearchToken;
+  statusEl.textContent = 'Ищу «' + q + '» в интернете…';
+  let url = 'https://kudago.com/public-api/v1.4/events/?fields=id,title,description,dates,place,site_url,images,categories&order_by=-publication_date&page_size=12&text=' + encodeURIComponent(q);
+  if (KUDA_LOCATION[activeCity]) url += '&location=' + KUDA_LOCATION[activeCity];
   try {
-    const resp = await fetch('data/events.json', { cache: 'no-store' });
+    const d = await fetchJson(url);
+    if (token !== webSearchToken) return webResults;
+    webResults = (d.results || []).map(mapKudaEvent).filter(e => e.start > Math.floor(Date.now() / 1000));
+    statusEl.textContent = webResults.length
+      ? 'Найдено в интернете: ' + webResults.length + ' · ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+      : 'В интернете по запросу «' + q + '» ничего не нашлось';
+  } catch (e) {
+    console.warn('[КудаИдем] поиск в интернете недоступен:', e && e.message);
+    if (token === webSearchToken) webResults = [];
+  }
+  if (token === webSearchToken) render();
+  return webResults;
+}
+
+// Для ИИ-ассистента: ai.js может вызывать await window.kudaWebSearch('джаз')
+window.kudaWebSearch = runWebSearch;
+
+// ===== Базы данных мероприятий (data/*.json, собирает робот) =====
+let dbEvents = [];
+const DB_FILES = [
+  'data/theatre.json',
+  'data/concert.json',
+  'data/sport.json',
+  'data/masterclass.json',
+  'data/misc.json',
+  'data/events.json', // прежняя база — пока оставляем на всякий случай
+];
+
+async function loadDatabase() {
+  const now = Math.floor(Date.now() / 1000);
+  const parts = await Promise.all(DB_FILES.map(f =>
+    fetch(f, { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+      .then(d => (d.events || []).filter(e => e.start > now))
+      .catch(() => [])
+  ));
+  dbEvents = parts.flat();
+  console.log('[КудаИдем] из баз загружено мероприятий:', dbEvents.length);
+  resetShownAndRender();
+}
+
+// ===== Каталог театров по городам (theater_db/*.json) =====
+// Названия городов → имена файлов в theater_db/
+const THEATER_FILES = {
+  'Москва': 'moscow', 'Санкт-Петербург': 'spb', 'Новосибирск': 'novosibirsk',
+  'Екатеринбург': 'ekaterinburg', 'Нижний Новгород': 'nnovgorod',
+  'Казань': 'kazan', 'Самара': 'samara', 'Краснодар': 'krasnodar',
+  'Сочи': 'sochi', 'Красноярск': 'krasnoyarsk', 'Уфа': 'ufa',
+};
+
+function theaterFile(city) {
+  return 'theater_db/' + (THEATER_FILES[city] || 'moscow') + '_theaters.json';
+}
+
+const theaterCache = {};
+async function loadTheaterData(city) {
+  const file = theaterFile(city);
+  if (theaterCache[file] !== undefined) return theaterCache[file];
+  try {
+    const resp = await fetch(file, { cache: 'no-store' });
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
-    const now = Math.floor(Date.now() / 1000);
-    dbEvents = (data.events || []).filter(e => e.start > now);
-    console.log('[КудаИдем] из базы загружено мероприятий:', dbEvents.length);
-  } catch (e) {
-    console.warn('[КудаИдем] база недоступна, работаем на локальных данных:', e.message);
-    dbEvents = [];
+    theaterCache[file] = data;
+    console.log('[КудаИдем] театры ' + city + ':', (data.theaters || []).length);
+    return data;
+  } catch (error) {
+    console.warn('[КудаИдем] каталог театров недоступен:', file, error.message);
+    theaterCache[file] = null;
+    return null;
   }
-  resetShownAndRender();
+}
+
+// Поиск театра каталога по названию площадки на карточке
+async function findTheater(city, venueName) {
+  if (!venueName) return null;
+  const data = await loadTheaterData(city);
+  if (!data || !data.theaters) return null;
+  const needle = venueName.toLowerCase().replace(/театр|им\.|имени|«|»/g, ' ').replace(/\s+/g, ' ').trim();
+  return data.theaters.find(t => {
+    const hay = (t.name + ' ' + (t.address || '')).toLowerCase();
+    return hay.includes(needle) || needle.includes(t.name.toLowerCase().replace(/«|»/g, '').trim());
+  }) || null;
 }
 
 function resetShown() {
   shownCount = PAGE;
 }
+
+// ===== Поиск: локальный фильтр + поиск в интернете =====
+const KUDA_LOCATION = {
+  'Москва': 'msk',
+  'Санкт-Петербург': 'spb',
+  'Новосибирск': 'nsk',
+  'Екатеринбург': 'ekb',
+  'Нижний Новгород': 'nnov',
+  'Казань': 'kzn',
+  'Сочи': 'sochi',
+  'Краснодар': 'krd',
+};
+
+function debounce(fn, ms) {
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+}
+
+function doSearch() {
+  query = searchEl.value.trim();
+  if (!query) webResults = [];
+  resetShownAndRender();
+  if (query) runWebSearch(query);
+}
+
+searchBtn.addEventListener('click', doSearch);
+searchEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doSearch(); } });
+searchEl.addEventListener('input', debounce(() => doSearch(), 500));
 // ===== Разворачивание записей с расписанием =====
 const MONTH_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
 const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
@@ -799,7 +1010,6 @@ function fmtStart(start) {
 // «13 дек, 19:00 · Мужья и жёны (Основная)» → дата, название, сцена.
 // У репертуарных площадок (recurring) сеанс, который уже прошёл,
 // перекатывается на ту же неделю вперёд — афиша не пустеет.
-// У разовых событий (recurring: false) прошедшие даты просто не показываются.
 function parseDateEntry(entry, now, recurring) {
   const m = entry.match(/^(\d{1,2})\s+([а-яё]+),\s*(\d{1,2}):(\d{2})\s*·\s*(.*)$/i);
   if (!m) return null;
@@ -828,7 +1038,7 @@ function parseDateEntry(entry, now, recurring) {
 function expandedPool() {
   const now = Math.floor(Date.now() / 1000);
   const out = [];
-  for (const p of [...CORE_EVENTS, ...CORE_CONCERTS, ...CORE_SPORTS]) {
+  for (const p of [...CORE_EVENTS, ...CORE_SPB_EVENTS, ...CORE_CONCERTS, ...CORE_SPORTS, ...CORE_MASTERCLASSES_MOSCOW]) {
     if (!p.dates || !p.dates.length) { out.push(p); continue; }
     const future = [];
     p.dates.forEach((entry, i) => {
@@ -863,6 +1073,12 @@ function cardElement(p) {
   card.className = 'card';
   card.dataset.cats = p.cats[0] || '';
   card.dataset.id = p.id || '';
+  card.dataset.venue = p.venue || '';
+  if (p.image) {
+    card.style.backgroundImage = `url('${p.image}'), linear-gradient(160deg, #4a2c18 0%, #261a12 45%, #14100c 100%)`;
+    card.style.backgroundSize = 'cover';
+    card.style.backgroundPosition = 'center';
+  }
 
   // Кнопка избранного: маленький кружок в правом верхнем углу карточки
   const favBtn = document.createElement('button');
@@ -870,11 +1086,6 @@ function cardElement(p) {
   favBtn.textContent = favIds.has(p.id) ? '♥' : '♡';
   favBtn.title = favIds.has(p.id) ? 'Убрать из избранного' : 'В избранное';
   favBtn.addEventListener('click', () => toggleFav(p.id));
-
-  const img = p.image || '';
-  // Фото сверху, запасной градиент снизу: если фото битое — покажется градиент
-  if (img) card.style.backgroundImage = `url('${img}'), ${CARD_FALLBACK_BG}`;
-  else card.style.backgroundImage = CARD_FALLBACK_BG;
 
   const badge = document.createElement('div');
   badge.className = 'card__badge';
@@ -925,17 +1136,25 @@ function cardElement(p) {
 function render() {
   const dbIds = new Set(dbEvents.map(e => e.id));
   let pool = [...expandedPool(), ...dbEvents, ...apiEvents.filter(e => !dbIds.has(e.id))];
+  if (query) pool = [...pool, ...webResults];
 
-  pool = pool.filter(e => e.city === activeCity);
+  const seen = new Set(); // дубли между локальным списком и интернет-результатами не показываем дважды
+  pool = pool.filter(e => {
+    if (seen.has(e.id)) return false;
+    seen.add(e.id);
+    return true;
+  });
+
+  pool = pool.filter(e => e.city === activeCity || e.web);
   if (activeTab === 'Избранное') {
     pool = pool.filter(e => favIds.has(e.id));
-  } else {
+  } else if (!query) {
     const tab = TABS.find(t => t.title === activeTab);
     if (tab) pool = pool.filter(e => e.cats.some(c => tab.cats.includes(c)));
   }
   if (query) {
     const q = query.toLowerCase();
-    pool = pool.filter(e =>
+    pool = pool.filter(e => e.web ||
       (e.title + ' ' + e.venue + ' ' + e.city + ' ' + (e.desc || '')).toLowerCase().includes(q)
     );
   }
@@ -968,6 +1187,7 @@ function renderCities() {
     chip.addEventListener('click', () => {
       activeCity = city;
       localStorage.setItem('kudaIdemCity', city);
+      loadTheaterData(city); // каталог театров города подгружается заранее
       renderCities();
       resetShownAndRender();
     });
@@ -991,14 +1211,6 @@ function renderTabs() {
   });
 }
 
-// ===== Поиск =====
-function doSearch() {
-  query = searchEl.value.trim();
-  resetShownAndRender();
-}
-searchBtn.addEventListener('click', doSearch);
-searchEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') doSearch(); });
-
 // ===== Модальное окно с картой =====
 function openModal(p) {
   document.getElementById('modalCat').textContent = p.catLabel || 'Мероприятие';
@@ -1014,8 +1226,20 @@ function openModal(p) {
   mapLink.href = `https://yandex.ru/maps/?text=${q}`;
 
   const linkEl = document.getElementById('modalLink');
-  linkEl.href = p.url || '#';
-  linkEl.hidden = !p.url;
+  if (p.url) {
+    linkEl.href = p.url;
+    linkEl.hidden = false;
+  } else {
+    // Сайта у события нет — пробуем найти официальный сайт площадки в каталоге театров
+    linkEl.hidden = true;
+    findTheater(p.city || activeCity, p.mapVenue || p.venue).then(t => {
+      if (t && t.website) {
+        linkEl.href = t.website;
+        linkEl.textContent = 'Сайт театра ↗';
+        linkEl.hidden = false;
+      }
+    });
+  }
 
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -1034,18 +1258,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !modal.hidden) closeModal();
 });
 
-// ===== Темы и режим для слабовидящих =====
-const THEME_KEY = 'kudaIdemTheme';
+// ===== Режим для слабовидящих =====
 const A11Y_KEY = 'kudaIdemA11y';
-themeBtn.addEventListener('click', () => {
-  const cur = document.body.classList.contains('light') ? 'dark' : 'light';
-  applyTheme(cur);
-  localStorage.setItem(THEME_KEY, cur);
-});
-function applyTheme(mode) {
-  document.body.classList.toggle('light', mode === 'light');
-  themeBtn.textContent = mode === 'light' ? '🌙' : '☀️';
-}
 const a11yBtn = document.getElementById('a11yBtn');
 a11yBtn.addEventListener('click', () => {
   const on = !document.body.classList.contains('a11y');
@@ -1112,17 +1326,132 @@ contactForm.addEventListener('submit', (e) => {
   }, 800);
 });
 
-// ===== Старт =====
-const savedTheme = localStorage.getItem(THEME_KEY);
-if (savedTheme) {
-  applyTheme(savedTheme);
-} else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-  applyTheme('light');
+// ===== Фон сайта: случайное фото театра при каждом заходе =====
+// Перебираем запросы по очереди, пока хоть один не даст фото —
+// один неудачный запрос больше не оставляет сайт без фона.
+const BG_API = 'https://ru.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=1600&format=json&origin=*&gsrsearch=';
+const BG_QUERIES = [
+  'Большой театр Москва здание',
+  'МХТ имени Чехова здание',
+  'Театр Наций Москва',
+  'Театр Евгения Вахтангова здание',
+  'Театр Современник Москва',
+  'Мариинский театр Санкт-Петербург',
+  'Михайловский театр',
+  'Новая сцена Большого театра',
+];
+
+function setBodyPhoto(url) {
+  // Тёмная плёнка поверх фото, чтобы текст и карточки читались
+  document.body.style.backgroundImage =
+    `linear-gradient(180deg, rgba(20,16,12,.55), rgba(20,16,12,.85)), url('${url}')`;
+  document.body.style.backgroundSize = 'cover';
+  document.body.style.backgroundAttachment = 'fixed';
+  document.body.style.backgroundPosition = 'center';
 }
+
+async function fetchWikiPhotos(query) {
+  const d = await fetch(BG_API + encodeURIComponent(query));
+  if (!d.ok) throw new Error('HTTP ' + d.status);
+  const data = await d.json();
+  const pages = Object.values((data.query && data.query.pages) || {});
+  return pages.filter(p => p.thumbnail).map(p => p.thumbnail.source);
+}
+
+async function applyRandomBackground() {
+  const queries = [...BG_QUERIES].sort(() => Math.random() - 0.5);
+  for (const q of queries) {
+    try {
+      const photos = await fetchWikiPhotos(q);
+      if (photos.length) {
+        setBodyPhoto(photos[Math.floor(Math.random() * photos.length)]);
+        return;
+      }
+    } catch (e) {
+      console.warn('[КудаИдем] фон: запрос не сработал —', q, e.message);
+    }
+  }
+  console.warn('[КудаИдем] фото фона не нашлось — остаётся градиент');
+}
+
+// ===== Фоны карточек: своё фото у каждой площадки =====
+// Ищем в Википедии фото именно той площадки, что указана на карточке.
+// Один и тот же театр на всех своих сеансах — с одним фасадом (это честно),
+// разные театры — с разными фото. Если у площадки фото не нашлось,
+// подставляем случайное здание из категории.
+const WIKI_API = 'https://ru.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=5&prop=pageimages&piprop=thumbnail&pithumbsize=900&format=json&origin=*&gsrsearch=';
+const WIKI_FALLBACK = {
+  theatre: ['Большой театр Москва здание', 'МХТ имени Чехова здание', 'Театр Наций Москва', 'Театр Евгения Вахтангова здание', 'Театр Современник Москва'],
+  concert: ['Московская консерватория здание', 'Санкт-Петербургская филармония', 'Свердловская филармония', 'Зимний театр Сочи', 'Нижегородская филармония'],
+  sport: ['Арена ЦСКА', 'СКА Арена', 'Газпром Арена', 'Открытие Арена Спартак', 'Уфа Арена'],
+  default: ['Театральная площадь Москва', 'Большой театр ночью'],
+};
+const venueThumbCache = {};
+
+function venueThumb(name) {
+  const key = (name || '').trim().toLowerCase();
+  if (!key) return Promise.resolve(null);
+  if (venueThumbCache[key] !== undefined) return Promise.resolve(venueThumbCache[key]);
+  return fetch(WIKI_API + encodeURIComponent(name.trim()))
+    .then(r => r.json())
+    .then(d => {
+      const pages = Object.values((d.query && d.query.pages) || {});
+      const withPhotos = pages.filter(p => p.thumbnail);
+      const url = withPhotos.length
+        ? withPhotos[Math.floor(Math.random() * withPhotos.length)].thumbnail.source
+        : null;
+      venueThumbCache[key] = url;
+      return url;
+    })
+    .catch(() => { venueThumbCache[key] = null; return null; });
+}
+
+function fallbackThumb(cat) {
+  const key = 'fallback:' + cat;
+  if (venueThumbCache[key] !== undefined) return Promise.resolve(venueThumbCache[key]);
+  const pool = WIKI_FALLBACK[cat] || WIKI_FALLBACK.default;
+  const q = pool[Math.floor(Math.random() * pool.length)];
+  return venueThumb(q).then(url => {
+    venueThumbCache[key] = url;
+    return url;
+  });
+}
+
+function applyWikiThumbs() {
+  const cards = [...cardsEl.querySelectorAll('.card')];
+  const venueOf = c => (c.dataset.venue || '').split(' · сцена')[0].trim();
+
+  // то, что уже найдено, красим сразу
+  cards.forEach(card => {
+    if (card.style.backgroundImage) return;
+    const url = venueThumbCache[venueOf(card).toLowerCase()];
+    if (url) card.style.backgroundImage = `url('${url}'), linear-gradient(160deg, #4a2c18 0%, #261a12 45%, #14100c 100%)`;
+  });
+
+  // по каждой уникальной площадке — один запрос, кэш на всё время сессии
+  [...new Set(cards.map(venueOf).filter(Boolean))].forEach(name => {
+    venueThumb(name).then(url => {
+      if (!url) return fallbackThumb(cards.find(c => venueOf(c) === name)?.dataset.cats || 'default');
+      return url;
+    }).then(url => {
+      if (!url) return;
+      cards.forEach(card => {
+        if (venueOf(card).toLowerCase() === name.toLowerCase() && !card.style.backgroundImage) {
+          card.style.backgroundImage = `url('${url}'), linear-gradient(160deg, #4a2c18 0%, #261a12 45%, #14100c 100%)`;
+        }
+      });
+    });
+  });
+}
+
+// ===== Старт =====
 if (localStorage.getItem(A11Y_KEY) === '1') document.body.classList.add('a11y');
+
+applyRandomBackground();
 
 renderCities();
 renderTabs();
 resetShownAndRender();
+loadTheaterData(activeCity); // каталог театров текущего города — сразу при старте
 loadEvents();
 loadDatabase();

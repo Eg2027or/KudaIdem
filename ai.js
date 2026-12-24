@@ -1,6 +1,6 @@
 // ===== ИИ-ассистент Игнат (отдельный файл) =====
-// Подключается после script.js: использует его базы и openModal.
-// Работает без интернета и без API-ключей — весь «интеллект» локальный.
+// Подключается после script.js: использует его базы, поиск и openModal.
+// Локальные подборки — мгновенно, а если в базе пусто — доигрывает поиском в интернете.
 
 const chatLog = document.getElementById('chatLog');
 const chatForm = document.getElementById('chatForm');
@@ -109,7 +109,8 @@ function chatPick(ev) {
   t.textContent = ev.title;
   const meta = document.createElement('div');
   meta.className = 'chat__pick-meta';
-  meta.textContent = [ev.when, ev.venue, ev.city].filter(Boolean).join(' · ');
+  const whenText = ev.when || (ev.start ? fmtStart(ev.start) : 'Расписание на сайте');
+  meta.textContent = [whenText, ev.venue, ev.city].filter(Boolean).join(' · ');
   const a = document.createElement('a');
   a.className = 'chat__pick-link';
   if (ev.url) {
@@ -145,7 +146,7 @@ function findEventsByText(text) {
   const words = t.split(/[^a-zа-яё0-9]+/).filter(w => w.length > 2);
   if (!words.length) return [];
   const results = [];
-  for (const p of [...expandedPool(), ...FALLBACK_EVENTS]) {
+  for (const p of [...expandedPool(), ...dbEvents, ...FALLBACK_EVENTS]) {
     const hay = (p.title + ' ' + p.venue + ' ' + p.city + ' ' + p.desc).toLowerCase();
     const score = words.filter(w => hay.includes(w)).length;
     if (score > 0) results.push({ p, score });
@@ -153,9 +154,25 @@ function findEventsByText(text) {
   return results.sort((a, b) => b.score - a.score).map(r => r.p);
 }
 
+// --- Поиск в интернете: KudaGo по тексту запроса ---
+// Отдельная функция (не runWebSearch), чтобы чат не мешал поиску на главной.
+async function ignatWebSearch(q, city) {
+  let url = 'https://kudago.com/public-api/v1.4/events/?fields=id,title,description,dates,place,site_url,images,categories&order_by=-publication_date&page_size=12&text=' + encodeURIComponent(q);
+  const loc = KUDA_LOCATION[city || activeCity];
+  if (loc) url += '&location=' + loc;
+  try {
+    const d = await fetchJson(url);
+    const now = Math.floor(Date.now() / 1000);
+    return (d.results || []).map(mapKudaEvent).filter(e => e.start > now);
+  } catch (e) {
+    console.warn('[КудаИдем] Игнат: поиск в интернете недоступен:', e && e.message);
+    return [];
+  }
+}
+
 // --- Подбор с фильтрами времени и города ---
 function recommend(cats, time, city, limit) {
-  let pool = [...expandedPool(), ...apiEvents];
+  let pool = [...expandedPool(), ...dbEvents, ...apiEvents];
   if (city) pool = pool.filter(e => e.city === city);
   if (time) {
     const filtered = pool.filter(e => e.start >= time.from && e.start <= time.to);
@@ -179,11 +196,11 @@ function externalLinks(cats) {
 }
 
 // --- Ответ бота ---
-function botReply(userText) {
+async function botReply(userText) {
   const t = userText.toLowerCase();
 
   if (/^(привет|здравству|хай|hello|hi|добрый)/.test(t)) {
-    chatMsg('И вам привет! Расскажите, что любите — театр, музыку, спорт? Могу искать и по времени: «что сегодня вечером», «выходные с детьми».', 'bot');
+    chatMsg('И вам привет! Расскажите, что любите — театр, музыку, спорт? Могу искать и по времени: «что сегодня вечером», «выходные с детьми». Если в моей базе нет — поищу в интернете.', 'bot');
     return;
   }
   if (/(спасибо|благодар|спс|thanks)/.test(t)) {
@@ -193,11 +210,20 @@ function botReply(userText) {
 
   if (/(найди|найти|покажи|ищу|когда|где|какие|ближайш|расписан|календар)/.test(t)) {
     const found = findEventsByText(userText);
+    let shown = 0;
     if (found.length) {
-      chatMsg(`Нашёл ${found.length} ${found.length === 1 ? 'совпадение' : 'совпадений'} по всем городам:`, 'bot');
-      found.slice(0, 4).forEach(ev => chatPick({ ...ev, when: ev.when || 'Декабрь 2026 · расписание на сайте' }));
-    } else {
-      chatMsg(`По запросу «${userText.trim()}» в нашей базе ничего нет. Назовите площадку из списка на сайте или скажите, что вам по вкусу.`, 'bot');
+      chatMsg(`Нашёл ${found.length} ${found.length === 1 ? 'совпадение' : 'совпадений'} в базе:`, 'bot');
+      found.slice(0, 3).forEach(ev => { chatPick({ ...ev, when: ev.when || (ev.start ? fmtStart(ev.start) : 'Расписание на сайте') }); shown++; });
+    }
+    // Локальной базы мало или пусто — добираем из интернета
+    if (shown < 3) {
+      const webFound = await ignatWebSearch(userText.trim(), cityFilter(userText));
+      if (webFound.length) {
+        chatMsg(shown ? 'И ещё из интернета:' : 'В базе почти пусто, поэтому заглянул в интернет:', 'bot');
+        webFound.slice(0, 3 - shown).forEach(chatPick);
+      } else if (!shown) {
+        chatMsg(`По запросу «${userText.trim()}» ни в базе, ни в интернете ничего нет. Назовите площадку из списка на сайте или скажите, что вам по вкусу.`, 'bot');
+      }
     }
     return;
   }
@@ -220,25 +246,39 @@ function botReply(userText) {
 
   const wanted = [...new Set([...cats, ...(profile ? profile.add : [])])];
   const picks = recommend(wanted, time, city, 3);
-  if (picks.length) picks.forEach(chatPick);
-  else {
-    chatMsg('На выбранные даты ничего не нашлось — покажу варианты на ближайшие дни:', 'bot');
-    recommend(wanted, null, city, 3).forEach(chatPick);
+  if (picks.length) {
+    picks.forEach(chatPick);
+  } else {
+    const fallback = recommend(wanted, null, city, 3);
+    if (fallback.length) {
+      chatMsg('На выбранные даты ничего не нашлось — покажу варианты на ближайшие дни:', 'bot');
+      fallback.forEach(chatPick);
+    } else {
+      // Локально пусто — Игнат добирает подборку из интернета
+      chatMsg('В нашей базе по этому запросу пусто — заглянул в интернет:', 'bot');
+      const webFound = await ignatWebSearch(wanted.join(' ') || userText.trim(), city);
+      if (webFound.length) {
+        webFound.slice(0, 3).forEach(chatPick);
+      } else {
+        chatMsg('И в интернете по вашему городу ничего подходящего не нашлось. Попробуйте назвать жанр или площадку иначе — подберу заново.', 'bot');
+      }
+    }
   }
   chatLinks(externalLinks(wanted));
 }
 
-chatForm.addEventListener('submit', (e) => {
+chatForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const text = chatInput.value.trim();
   if (!text) return;
   chatInput.value = '';
   chatMsg(text, 'user');
   const typing = chatMsg('Игнат печатает…', 'bot');
-  setTimeout(() => {
+  try {
+    await botReply(text);
+  } finally {
     typing.remove();
-    botReply(text);
-  }, 700);
+  }
 });
 
-chatMsg('Привет! Я Игнат. Расскажите, что вы любите и какое настроение — могу искать и по времени: «что сегодня вечером», «выходные с детьми».', 'bot');
+chatMsg('Привет! Я Игнат. Расскажите, что вы любите и какое настроение — могу искать и по времени: «что сегодня вечером», «выходные с детьми». Если в моей базе пусто — поищу в интернете.', 'bot');
