@@ -1,0 +1,12 @@
+{
+  "city": "Сочи",
+  "theaters": [
+    {
+      "name": "Зимний театр",
+      "address": "Театральная улица, 1",
+      "website": "https://sochi-philharmonic.ru",
+      "categories": ["театр", "концерт"],
+      "description": "Исторический Зимний театр: драма, концерты и фестивали"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: Обновление базы мероприятий
+on:
+  schedule:
+    - cron: '0 3 * * *'   # ежедневно в 06:00 по Москве
+  workflow_dispatch:       # кнопка «запустить вручную» на вкладке Actions
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Собрать мероприятия
+        run: |
+          mkdir -p data
+          python scraper.py
+      - name: Закоммитить обновлённую базу
+        run: |
+          git config user.name "kuda-idem-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/events.json
+          git diff --cached --quiet || git commit -m "Обновление базы мероприятий"
+          git push

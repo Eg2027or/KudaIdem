@@ -1,0 +1,26 @@
+{
+  "city": "Екатеринбург",
+  "theaters": [
+    {
+      "name": "Свердловский театр оперы и балета",
+      "address": "проспект Ленина, 46а",
+      "website": "https://uralopera.ru",
+      "categories": ["театр", "опера", "балет"],
+      "description": "Главная оперная сцена Урала"
+    },
+    {
+      "name": "Свердловский академический театр драмы",
+      "address": "улица Пушкина, 5",
+      "website": "https://uraltdrug.ru",
+      "categories": ["театр"],
+      "description": "Старейший драматический театр Урала"
+    },
+    {
+      "name": "Коляда-Театр",
+      "address": "проспект Ленина, 38",
+      "website": "https://kolyada-theater.ru",
+      "categories": ["театр"],
+      "description": "Авторский театр Николая Коляды"
+    }
+  ]
+}
